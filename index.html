@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>S&amp;J Seoul 2026醫美之旅</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SL 首爾 2026">
+<meta name="theme-color" content="#16243A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 跟清邁同一套 app 行程本，換成首爾冬天
+   IDEA: 一本隨身的旅行手帳，每天一頁時間軸
+   PICTURE: 頁首的冬夜雪花與首爾塔剪影
+   COLOUR/TYPE: 深夜藍底、太極紅點綴、暖金；思源宋體標題＋黑體內文
+   LAYOUT: 上方日期膠囊、時間軸卡片、底部四個分頁 */
+:root{
+  --indigo:#16243A; --indigo-2:#24375A; --verm:#CD2E3A; --gold:#C9902A;
+  --paper:#FFFFFF; --wash:#F1F3F6; --rule:#DFE3EA;
+  --ink:#141A24; --ink-60:#5A6272; --ink-40:#8E95A3;
+  --serif:"Noto Serif TC",'Songti TC','PingFang TC',serif;
+  --sans:"Noto Sans TC",'PingFang TC','Microsoft JhengHei',system-ui,sans-serif;
+  --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--wash);overflow-x:clip;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+
+header.chrome{background:linear-gradient(160deg,var(--indigo) 55%,#2E4A78);color:#fff;position:relative;overflow:hidden;
+  padding:calc(22px + env(safe-area-inset-top)) var(--pad) 18px}
+header.chrome svg.sky{position:absolute;right:0;top:0;width:200px;height:150px;pointer-events:none}
+.flake{animation:fall 7s ease-in-out infinite alternate}
+@keyframes fall{to{transform:translateY(8px)}}
+.eyebrow{position:relative;z-index:1;font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700;margin-bottom:8px}
+h1{position:relative;z-index:1;margin:0;font-family:var(--serif);font-weight:900;font-size:27px;letter-spacing:.02em;line-height:1.25}
+.dates{position:relative;z-index:1;margin-top:6px;font-family:var(--mono);font-size:11.5px;color:#A9BAD4}
+.now{position:relative;z-index:1;margin-top:14px;display:flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.09);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#DCE5F2}
+.now b{color:#fff;font-weight:700}
+.pulse{width:7px;height:7px;border-radius:50%;background:#FF6B76;flex:none}
+
+.days{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--rule);
+  display:flex;gap:8px;overflow-x:auto;padding:11px var(--pad);scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1px solid var(--rule);background:#fff;border-radius:999px;
+  padding:7px 14px;font-size:12.5px;color:var(--ink-60);font-weight:500;cursor:pointer;
+  display:flex;align-items:center;gap:7px;font-family:var(--sans)}
+.pill b{font-family:var(--mono);font-size:13px;color:var(--ink)}
+.pill[aria-selected="true"]{background:var(--indigo);border-color:var(--indigo);color:#C6D3E6}
+.pill[aria-selected="true"] b{color:#fff}
+.pill.today::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--verm)}
+
+main{padding:18px var(--pad) 26px;max-width:640px;margin:0 auto}
+.dayhead{margin-bottom:16px}
+.dayhead .kicker{font-family:var(--mono);font-size:11.5px;color:var(--verm);font-weight:700;letter-spacing:.08em}
+.dayhead h2{font-family:var(--serif);font-weight:700;font-size:22px;margin:5px 0 0;line-height:1.3}
+.dayhead .meta{margin-top:7px;font-size:12px;color:var(--ink-60)}
+
+.timeline{position:relative;margin-top:4px}
+.timeline::before{content:"";position:absolute;left:51px;top:14px;bottom:22px;width:2px;background:var(--rule)}
+.item{position:relative;display:grid;grid-template-columns:44px 1fr;gap:18px;padding-bottom:12px}
+.item .time{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--ink-60);text-align:right;padding-top:15px}
+.item .dot{position:absolute;left:47px;top:17px;width:10px;height:10px;border-radius:50%;
+  background:var(--indigo);box-shadow:0 0 0 3px var(--wash);z-index:1}
+.item.warn .dot{background:var(--verm)}
+.card{background:var(--paper);border-radius:14px;padding:13px 15px;box-shadow:0 1px 2px rgba(22,36,58,.06)}
+.card h3{margin:0;font-size:15px;font-weight:700;line-height:1.45}
+.card p{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-60)}
+.card p.flag{color:var(--verm);font-weight:500}
+.tagrow{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:#F8EEDB;color:#9A6A12}
+.tag.r{background:#FBE9EA;color:var(--verm)}
+.tag.g{background:#E5F2E7;color:#2A7A43}
+
+.stay{margin-top:6px;display:flex;align-items:center;gap:9px;background:var(--indigo);
+  color:#C6D3E6;border-radius:12px;padding:12px 15px;font-size:12.5px}
+.stay b{color:#fff}
+.foot{margin-top:14px;border-left:3px solid var(--gold);padding:2px 0 2px 12px;
+  font-size:12px;line-height:1.65;color:var(--ink-60)}
+.foot b{color:#9A6A12}
+
+.tips{margin-top:14px;background:var(--paper);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(22,36,58,.06)}
+.tips h4{margin:0 0 10px;font-family:var(--serif);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tips h4 i{font-family:var(--serif);font-style:normal;font-size:11px;color:#fff;background:var(--verm);
+  width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none;font-weight:700}
+.tips h4 i.c{background:#7A5A3A}.tips h4 i.s{background:var(--gold)}.tips h4 i.b{background:var(--indigo-2)}.tips h4 i.r{background:#8E1F28}
+.tips ul{margin:0;padding:0;list-style:none}
+.tips li{padding:7px 0;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.6;color:var(--ink-60)}
+.tips li:first-child{border-top:0;padding-top:0}
+.tips li b{color:var(--ink);font-weight:700}
+.progress{background:var(--indigo);border-radius:14px;padding:15px 16px;color:#fff;margin-bottom:18px}
+.progress .n{font-family:var(--mono);font-size:26px;font-weight:700}
+.progress .n span{font-size:14px;color:#9FB1CC}
+.progress .lbl{font-size:11.5px;color:#9FB1CC;margin-top:2px}
+.bar{height:5px;border-radius:3px;background:rgba(255,255,255,.16);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .35s ease}
+
+.grouphead{font-family:var(--serif);font-weight:700;font-size:16px;margin:22px 0 10px;display:flex;align-items:baseline;gap:9px}
+.grouphead:first-child{margin-top:0}
+.grouphead small{font-family:var(--mono);font-size:11px;color:var(--ink-40);font-weight:500}
+
+.get{position:relative;width:100%;text-align:left;border:0;cursor:pointer;font-family:var(--sans);
+  background:var(--paper);border-radius:14px;padding:13px 78px 13px 15px;margin-bottom:9px;
+  box-shadow:0 1px 2px rgba(22,36,58,.06);display:block}
+.get .nm{font-size:14.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+.get .sub{font-size:12px;color:var(--ink-60);margin-top:4px;line-height:1.55}
+.get .where{font-family:var(--mono);font-size:10.5px;color:var(--ink-40);margin-top:6px;letter-spacing:.03em}
+.seal{position:absolute;right:14px;top:50%;width:54px;height:54px;margin-top:-27px;
+  border:2.5px solid var(--verm);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;font-size:19px;color:var(--verm);
+  opacity:0;transform:rotate(-16deg) scale(1.5);transition:opacity .18s ease,transform .28s cubic-bezier(.2,1.4,.4,1)}
+.seal::before{content:"";position:absolute;inset:4px;border:1px solid var(--verm);border-radius:50%;opacity:.55}
+.get[aria-pressed="true"]{background:#FBF6F6}
+.get[aria-pressed="true"] .nm{color:var(--ink-60)}
+.get[aria-pressed="true"] .seal{opacity:.92;transform:rotate(-9deg) scale(1)}
+
+.leg{background:var(--paper);border-radius:14px;padding:14px 15px;margin-bottom:10px;box-shadow:0 1px 2px rgba(22,36,58,.06)}
+.leg .od{display:flex;align-items:baseline;gap:10px;font-size:14.5px;font-weight:700;line-height:1.4}
+.leg .od .hm{font-family:var(--mono);color:var(--verm);flex:none}
+.lines{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.ln{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  background:var(--wash);border-radius:7px;padding:4px 9px 4px 6px;color:var(--ink-60)}
+.ln i{width:4px;height:14px;border-radius:2px;flex:none}
+.leg p{margin:9px 0 0;font-size:12px;line-height:1.6;color:var(--ink-60)}
+.leg p.flag{color:var(--verm);font-weight:500}
+
+.pass{background:var(--indigo);border-radius:16px;color:#fff;margin-bottom:12px;overflow:hidden}
+.pass .top{padding:14px 16px 12px;display:flex;align-items:center;justify-content:space-between}
+.pass .tag2{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+.pass .no{font-family:var(--mono);font-size:15px;font-weight:700}
+.pass .route{display:flex;align-items:flex-end;gap:12px;padding:0 16px 14px}
+.pass .ap{flex:1}
+.pass .ap.r{text-align:right}
+.pass .code{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1}
+.pass .city{font-size:11px;color:#9FB1CC;margin-top:4px}
+.pass .hm{font-family:var(--mono);font-size:17px;font-weight:700;margin-top:6px}
+.pass .mid{flex:none;padding-bottom:22px;color:#6F86AA;font-size:15px}
+.pass .strip{background:rgba(255,255,255,.08);display:flex;flex-wrap:wrap;padding:11px 16px;gap:8px 20px}
+.pass .strip div{font-size:11px;color:#9FB1CC}
+.pass .strip b{display:block;color:#fff;font-family:var(--mono);font-size:13.5px;font-weight:700;margin-top:3px}
+
+.hotel{background:var(--paper);border-radius:14px;padding:15px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(22,36,58,.06)}
+.hotel h4{margin:0;font-size:15px;font-weight:700;line-height:1.4}
+.hotel .zh{font-size:12px;color:var(--ink-40);margin-top:3px}
+.hotel .nights{font-family:var(--mono);font-size:12px;color:var(--verm);font-weight:700;margin-top:9px}
+.kv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:7px 12px;font-size:12.5px;line-height:1.55;margin-top:11px}
+.kv dt{color:var(--ink-40);font-weight:500}
+.kv dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.kv dd a{color:var(--verm);text-decoration:none;font-weight:700}
+.alert{background:#FBE9EA;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.65;color:#8E1F28;margin-bottom:14px}
+.alert b{color:var(--verm)}
+.alert h4{margin:0 0 6px;font-size:14.5px;color:var(--verm)}
+.alert ol{margin:4px 0 0;padding-left:1.3em}
+.note{background:var(--paper);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(22,36,58,.06)}
+.note h4{margin:0 0 6px;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.note h4 i{font-family:var(--mono);font-style:normal;font-size:11px;color:#fff;background:var(--gold);
+  width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none}
+.note p{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-60)}
+.note p b{color:var(--ink)}
+.hint{font-size:11px;color:var(--ink-40);line-height:1.6;margin:14px 0 0}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
+  background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);
+  border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{flex:1;border:0;background:none;padding:11px 0 12px;cursor:pointer;font-family:var(--sans);
+  font-size:11px;font-weight:700;color:var(--ink-40);display:flex;flex-direction:column;align-items:center;gap:5px}
+.tabbar button .ic{font-family:var(--serif);font-size:17px;line-height:1;font-weight:700}
+.tabbar button[aria-selected="true"]{color:var(--verm)}
+
+.maplink{display:inline-block;margin-left:6px;font-family:var(--sans);font-size:11px;font-weight:700;
+  color:var(--verm);background:#FBE9EA;border-radius:6px;padding:2px 7px;text-decoration:none;vertical-align:2px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--indigo);color:#fff;padding:8px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+#toast.on{opacity:1}
+
+/* ---- segmented + map ---- */
+.seg{display:flex;gap:5px;background:var(--rule);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1;border:0;background:none;padding:8px 6px;border-radius:8px;cursor:pointer;
+  font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink-60)}
+.seg button[aria-selected="true"]{background:var(--indigo);color:#fff}
+.mapwrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;
+  height:calc(100vh - 300px);min-height:340px;touch-action:none;box-shadow:0 1px 2px rgba(22,36,58,.06)}
+.mapwrap img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;
+  user-select:none;-webkit-user-drag:none;will-change:transform}
+.mapctl{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mapctl button{width:38px;height:38px;border-radius:11px;border:0;cursor:pointer;
+  background:rgba(22,36,58,.86);color:#fff;font-family:var(--mono);font-size:15px;font-weight:700}
+.mapctl button.rs{font-family:var(--sans);font-size:11px}
+.maptip{margin:10px 0 0;font-size:11px;color:var(--ink-40);line-height:1.6;text-align:center}
+.maptip a{color:var(--verm);font-weight:700;text-decoration:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:2px solid var(--verm);outline-offset:2px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <svg class="sky" viewBox="0 0 200 150" aria-hidden="true">
+    <defs>
+      <radialGradient id="moon"><stop offset="0" stop-color="#FFF4D6"/><stop offset=".55" stop-color="#FFE3A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+      <g id="F" stroke="#fff" stroke-width="1.4" stroke-linecap="round">
+        <path d="M0-6V6M-5.2-3 5.2 3M-5.2 3 5.2-3"/>
+      </g>
+    </defs>
+    <circle cx="160" cy="36" r="30" fill="url(#moon)"/>
+    <circle cx="160" cy="36" r="11" fill="#FFF6DE"/>
+    <g fill="#0E1828" opacity=".85">
+      <path d="M96 150V118h10v-8h6v8h10v32Z"/>
+      <path d="M132 150V96l3-4v-26h2v-10h1v10h2v26l3 4v54Z"/>
+      <rect x="128" y="88" width="20" height="5" rx="2"/>
+      <path d="M150 150v-24h14v24ZM168 150v-34h12v34ZM184 150v-18h16v18Z"/>
+    </g>
+    <g opacity=".85">
+      <use href="#F" x="58" y="26" class="flake"/>
+      <use href="#F" x="112" y="58" class="flake" style="animation-delay:-2s" transform="scale(.8)"/>
+      <use href="#F" x="186" y="96" class="flake" style="animation-delay:-4s"/>
+      <use href="#F" x="84" y="92" class="flake" style="animation-delay:-1s" opacity=".6"/>
+    </g>
+  </svg>
+  <div class="eyebrow">首爾 · 弘大</div>
+  <h1>安紐首爾 醫美烤肉之旅</h1>
+  <div class="dates">2026.12.17 THU — 12.20 SUN　·　BR170 / BR159</div>
+  <div class="now"><span class="pulse"></span><span id="nowline">行前準備中</span></div>
+</header>
+
+<nav class="days" id="days" role="tablist" aria-label="選擇日期"></nav>
+
+<main>
+  <div id="view-plan"></div>
+  <div id="view-route" hidden></div>
+  <div id="view-collect" hidden></div>
+  <div id="view-info" hidden></div>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="切換頁面">
+  <button data-tab="plan" aria-selected="true"><span class="ic">程</span>行程</button>
+  <button data-tab="route" aria-selected="false"><span class="ic">車</span>交通</button>
+  <button data-tab="collect" aria-selected="false"><span class="ic">印</span>收集</button>
+  <button data-tab="info" aria-selected="false"><span class="ic">訊</span>資訊</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return k in mem ? mem[k] : null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+};
+const HOTEL = "OREO CHACHA STAY（弘大）";
+
+/* ================= 行程 ================= */
+/* notes: [類別, 名稱, 說明]　類別 c=咖啡廳 s=小吃 b=伴手禮 */
+const DAYS = [
+{n:1,iso:"2026-12-17",date:"12/17",dow:"四",title:"抵達 × 弘大一日",sub:"整天都在弘大，不用搭車",stay:HOTEL,
+ items:[
+  {t:"07:05",a:"BR170 桃園起飛",n:"台灣時間。首爾比台灣快 1 小時"},
+  {t:"10:30",a:"抵達仁川機場",n:"入境後搭 AREX 機場鐵路的一般列車到弘大入口站，約 1 小時。直達車不停弘大",warn:true},
+  {t:"12:30",a:"OREO CHACHA STAY 寄放行李",n:"弘大入口站走路 1 分鐘，可以免費寄放行李",tags:["免費寄放"]},
+  {t:"13:00",a:"宋家馬鈴薯排骨湯 송가네감자탕",n:"1988 年開的老店，平日 08:30 到隔天 06:00。吃完一定要加點炒飯；1 樓有自助區，泡菜、蔬菜自己拿",tags:["必吃"]},
+  {t:"14:30",a:"逛弘大、Check-in",n:"下午慢慢逛，順路推薦看下方附註"},
+  {t:"18:00",a:"延南燕子 연남제비",n:"濟州黑豬。招牌濟州黑豬梅花（흑목살），愛吃油花的點黑豬五花（흑오겹살）。店員會幫忙烤，可以訂位；常排隊，最好先訂。份量偏少、價位偏高",tags:["濟州黑豬","先訂位"]},
+  {t:"20:00",a:"弘大 24 小時火爐汗蒸幕",n:"弘大入口站 4 號出口走 3 分鐘，櫃台在 B2。吃飽後隔 1 小時左右再進高溫房",warn:true,tags:["24 小時"]}
+ ],
+ foot:"汗蒸幕排在醫美前一天剛好，多數療程做完後幾天要避開三溫暖。",
+ notes:[
+  ["c","Anthracite 合井店","舊製鞋工廠改建的咖啡廳，清水模牆、外露樑柱，在上水站和合井站之間。"],
+  ["c","Cafe Layered 延南店","延南洞最大、最熱門的咖啡廳之一，紅磚歐風小屋，招牌是司康。"],
+  ["s","弘大街頭小吃巷","在 Hongik-ro 3-gil，每樣小吃大約 3,000–4,000 韓元，可以多買幾樣分著吃。"],
+  ["s","冬天限定路邊攤","魚板串配熱湯、雞蛋糕、鯛魚燒，12 月正好吃得到。"],
+  ["r","給豚的男人 돈주는남자","弘大。濟州一級豬，炭火先烤過再上桌；五花、梅花 200g 19,000 韓元，600g 拼盤約 55,000 韓元。沒有特別標黑豬，Creatrip 買兌換券可以不用排隊。"],
+  ["r","蜜豬家 꿀돼지집","延南洞，동교로 236，跟中午的宋家排骨湯同一條街。黑豬五花專門店，小菜很多，蕨菜、豆芽、韭菜可以一起烤。價錢沒查到，也沒標濟州。"],
+  ["r","山清黑豬 산청엔 흑돼지","望遠洞望理團路，綜合、五花都是 150g 14,000 韓元，最平價。慶尚南道山清的黑豬，不是濟州；可電話訂位，常排隊。"],
+  ["b","Olive Young 弘大中央店","弘大最大間的 Olive Young，在弘大購物街上，美妝、零食一次買。"]
+ ]},
+
+{n:2,iso:"2026-12-18",date:"12/18",dow:"五",title:"醫美日 × 汝矣島",sub:"做完療程，下午都待在室內",stay:HOTEL,
+ items:[
+  {t:"10:00",a:"從弘大出發",n:"2 號線弘大入口站 → 永登浦區廳站，3 站約 10 分鐘，5 號出口"},
+  {t:"10:30",a:"Bright Skin Clinic 브라이트피부과",n:"當山路 118，大樓一樓是 Twosome Place，診所在 6 樓。電話 02-6953-5730",warn:true,tags:["已預約"]},
+  {t:"13:00",a:"全州本家黃豆芽湯飯 전주본가콩나물국밥",n:"汝矣島，富國證券大樓地下。附的半熟蛋加海苔粉和 4–5 匙湯拌一拌一口吃；可加一點蝦醬。11:30 起上班族午休會排隊",tags:["必吃"]},
+  {t:"14:00",a:"The Hyundai Seoul 더현대 서울",n:"週五 10:30–20:30。逛街、喝咖啡都在館內，看下方推薦"},
+  {t:"19:00",a:"外帶 Puradak 弘大店",n:"韓式炸雞界的 Prada。招牌醬油大蒜口味，也可以自己挑兩種組成半半。外帶回住宿吃",tags:["炸雞"]}
+ ],
+ foot:"療程後的禁忌（三溫暖、酒精、日曬等）以醫生交代為準；炸雞配可樂就好，啤酒先跳過。",
+ notes:[
+  ["c","Cafe Layered（The Hyundai B1）","弘大那間沒去的話，這裡也有。招牌司康一個約 4,500–5,500 韓元。"],
+  ["c","London Bagel Museum（The Hyundai B1）","安國店要排很久，這裡比較好買。"],
+  ["s","B1 Tasty Seoul 美食街","有 Hart Tiramisu、Godiva Bakery、Oak Berry 巴西莓碗等甜點，逛累了在這裡休息。"],
+  ["b","OSULLOC（The Hyundai B1）","濟州島的茶品牌，茶包禮盒很適合送人。"],
+  ["b","B2 韓國設計師品牌","韓國年輕品牌和期間限定店都在 B2，地下也直通汝矣島站。"]
+ ]},
+
+{n:3,iso:"2026-12-19",date:"12/19",dow:"六",title:"明洞 × 聖水 × 新堂",sub:"整天搭 2 號線，不用轉車",stay:HOTEL,
+ items:[
+  {t:"10:30",a:"弘大 → 明洞",n:"2 號線到乙支路入口站，走到明洞"},
+  {t:"11:00",a:"百濟蔘雞湯 백제삼계탕",n:"1971 年開業，09:00–22:00 全年無休。雞是自家農場當天送來的，點蔘雞湯會附一杯人蔘酒。開門後早點到，避開午餐人潮",tags:["必吃"]},
+  {t:"12:30",a:"明洞 Olive Young",n:"美妝之外，K-food 區的零食、海苔也很適合當伴手禮"},
+  {t:"14:00",a:"明洞 → 聖水",n:"乙支路入口站搭 2 號線直達聖水站，不用轉車"},
+  {t:"14:30",a:"Verish 聖水旗艦店",n:"연무장길 36，1–2 樓。每天 11:00–20:00，可以退稅",tags:["可退稅"]},
+  {t:"15:30",a:"IOLO 이올로",n:"서울숲6길 15-1 1 樓，首爾林附近。義式風格的針織品牌，衣服、包包、配件都有。11:00–20:00，國定假日休，可以退稅",tags:["可退稅"]},
+  {t:"16:30",a:"聖水 → 新堂",n:"2 號線直達新堂站，一樣不用轉車"},
+  {t:"17:00",a:"金豬食堂 금돼지식당",n:"新堂站。豬肉燒烤，招牌厚切豬頸肉，帶骨五花肉 150g 19,000 韓元。不能訂位，17:00 前到",warn:true,tags:["米其林必比登","要排隊"]}
+ ],
+ foot:"Verish 和 IOLO 都在聖水，所以改去 Verish 聖水店，不跑安國。明洞路邊攤大約下午 3、4 點才陸續擺出來，中午經過時可能還沒開。",
+ notes:[
+  ["c","Onion 聖水","Onion 的第一間店，舊建築改成的工業風麵包咖啡廳，麵包很有名。"],
+  ["b","29CM 聖水店","韓國的生活選物店，外國遊客很愛逛，適合找設計小物。"],
+  ["s","明洞街頭小吃","黑糖餅 Hotteok 約 2,000–2,500 韓元、辣炒年糕約 4,000–5,000 韓元、魚板串配熱湯。附近垃圾桶很少，吃完把杯子籤子還給攤販。"],
+  ["s","新堂洞辣炒年糕街","就在金豬食堂旁邊，馬福林奶奶 1953 年從路邊攤開始，是新堂辣炒年糕的始祖，桌上自己煮。週末 12:00–22:00。"],
+  ["b","Olive Young 明洞 K-food 區","海苔、零食、即溶咖啡這幾年是外國遊客必掃的伴手禮。"]
+ ]},
+
+{n:4,iso:"2026-12-20",date:"12/20",dow:"日",title:"回家",sub:"吃完烤肉就去機場",stay:null,
+ items:[
+  {t:"10:00",a:"退房，寄放行李",n:"行李先放住宿，吃完再回來拿"},
+  {t:"10:30",a:"望遠市場（選配）",n:"合井站轉 6 號線一站到望遠站。在地人的傳統市場，小吃便宜，順便買伴手禮"},
+  {t:"12:00",a:"驛前會館 역전회관",n:"麻浦，週日 11:00–15:00。招牌薄脆烤牛肉（bassak bulgogi），牛血清湯也很推，還有自家釀的馬格利",tags:["米其林必比登","烤肉"]},
+  {t:"15:00",a:"回住宿拿行李"},
+  {t:"15:30",a:"弘大入口站 → 仁川機場第一航廈",n:"搭 AREX 一般列車約 1 小時。BR159 在第一航廈",warn:true},
+  {t:"19:45",a:"BR159 仁川起飛",n:"21:40 抵達桃園第二航廈"}
+ ],
+ foot:"退稅：在 Olive Young 等退稅店買東西記得出示護照，機場出境前再處理。",
+ notes:[
+  ["s","望遠市場・韓式炸雞塊 Dakgangjeong","甜辣口味，市場裡必吃。"],
+  ["s","望遠市場・黑糖餅、可樂餅","邊走邊吃，價格是在地人價格。"],
+  ["c","Ugly Bakery（望遠市場）","市場正門旁的人氣麵包店，招牌奶油餡麵包。12:00 開門，11:15 就開始排隊，跟午餐時間撞，想買要早點去。"],
+  ["b","伴手禮清單","newmix 即溶咖啡、海苔禮盒、泡麵、辣醬，還有 2026 年很紅的 Bricksand 磚頭費南雪。"]
+ ]}
+];
+
+/* ================= 交通 ================= */
+const C = {
+  arex:{n:"AREX 機場鐵路",c:"#0065B3"},
+  l2:{n:"2 號線",c:"#00A84D"},
+  l3:{n:"3 號線",c:"#EF7C1C"},
+  l4:{n:"4 號線",c:"#00A4E3"},
+  l5:{n:"5 號線",c:"#996CAC"},
+  l6:{n:"6 號線",c:"#CD7C2F"},
+  taxi:{n:"計程車",c:"#C9902A"},
+  walk:{n:"步行",c:"#8E95A3"}
+};
+const RIDES = [
+{day:"DAY 1　12/17 (四)",legs:[
+  {h:"10:30",f:"仁川機場 → 弘大入口站",l:[C.arex],n:"搭一般列車（All Stop），直達車只到首爾站不停弘大。約 1 小時",flag:true},
+  {h:"全天",f:"弘大一帶",l:[C.walk],n:"排骨湯、烤肉、汗蒸幕都在住宿附近，用走的"}
+]},
+{day:"DAY 2　12/18 (五)",legs:[
+  {h:"10:00",f:"弘大入口 → 永登浦區廳",l:[C.l2],n:"3 站，5 號出口出站就是診所"},
+  {h:"12:30",f:"永登浦區廳 → 汝矣島",l:[C.l5],n:"湯飯和 The Hyundai Seoul 都在汝矣島站附近；The Hyundai 地下 B2 直通汝矣島站"},
+  {h:"18:30",f:"汝矣島 → 弘大",l:[C.l5,C.l2],n:"5 號線到永登浦區廳轉 2 號線"}
+]},
+{day:"DAY 3　12/19 (六)",legs:[
+  {h:"10:30",f:"弘大入口 → 乙支路入口（明洞）",l:[C.l2],n:"出站走到明洞"},
+  {h:"14:00",f:"乙支路入口 → 聖水",l:[C.l2],n:"2 號線直達，不用轉車"},
+  {h:"16:30",f:"聖水 → 新堂",l:[C.l2],n:"2 號線直達，不用轉車"},
+  {h:"19:00",f:"新堂 → 弘大入口",l:[C.l2],n:"2 號線一路坐回去，不用轉車"}
+]},
+{day:"DAY 4　12/20 (日)",legs:[
+  {h:"10:30",f:"弘大 → 望遠市場（選配）",l:[C.l2,C.l6],n:"2 號線到合井轉 6 號線一站"},
+  {h:"11:40",f:"→ 驛前會館（麻浦）",l:[C.taxi],n:"兩個人搭計程車最方便"},
+  {h:"15:30",f:"弘大入口站 → 仁川機場第一航廈",l:[C.arex],n:"一般列車約 1 小時。BR159 19:45 起飛",flag:true}
+]}
+];
+
+/* ================= 收集 ================= */
+const COLLECT = [
+ {group:"必吃清單",items:[
+  {id:"f1",nm:"馬鈴薯排骨湯＋炒飯",sub:"宋家馬鈴薯排骨湯",where:"弘大 · 12/17"},
+  {id:"f2",nm:"濟州黑豬烤肉",sub:"延南燕子",where:"延南洞 · 12/17"},
+  {id:"f3",nm:"Puradak 韓式炸雞",sub:"醬油大蒜口味",where:"弘大 · 12/18"},
+  {id:"f4",nm:"黃豆芽湯飯",sub:"全州本家",where:"汝矣島 · 12/18"},
+  {id:"f5",nm:"蔘雞湯＋人蔘酒",sub:"百濟蔘雞湯",where:"明洞 · 12/19"},
+  {id:"f6",nm:"豬頸肉燒烤",sub:"金豬食堂",where:"新堂 · 12/19"},
+  {id:"f7",nm:"薄脆烤牛肉",sub:"驛前會館",where:"麻浦 · 12/20"}
+ ]},
+ {group:"街頭小吃",items:[
+  {id:"s1",nm:"魚板串配熱湯",sub:"",where:"弘大 / 明洞"},
+  {id:"s2",nm:"黑糖餅 Hotteok",sub:"",where:"明洞 / 望遠市場"},
+  {id:"s3",nm:"辣炒年糕",sub:"新堂洞元祖",where:"新堂 / 明洞"},
+  {id:"s4",nm:"雞蛋糕、鯛魚燒",sub:"冬天限定",where:"弘大"},
+  {id:"s5",nm:"韓式炸雞塊 Dakgangjeong",sub:"",where:"望遠市場"}
+ ]},
+ {group:"體驗＋伴手禮",items:[
+  {id:"e1",nm:"汗蒸幕",sub:"弘大 24 小時火爐汗蒸幕",where:"12/17"},
+  {id:"e2",nm:"醫美療程",sub:"Bright Skin Clinic",where:"12/18"},
+  {id:"e3",nm:"Olive Young 掃貨",sub:"美妝＋K-food 零食",where:"弘大 / 明洞"},
+  {id:"e4",nm:"Verish",sub:"聖水旗艦店",where:"12/19"},
+  {id:"e7",nm:"IOLO 針織",sub:"聖水 · 首爾林",where:"12/19"},
+  {id:"e5",nm:"OSULLOC 茶包",sub:"The Hyundai Seoul B1",where:"12/18"},
+  {id:"e6",nm:"海苔、即溶咖啡、泡麵",sub:"送人用",where:"Olive Young / 望遠市場"}
+ ]}
+];
+
+/* ================= 資訊 ================= */
+const FLIGHTS = [
+ {tag:"去程 OUTBOUND",no:"BR170",date:"2026.12.17 (四)",
+  a:{code:"TPE",city:"台北 桃園",t:"07:05"},b:{code:"ICN",city:"首爾 仁川",t:"10:30"},air:"長榮航空",cls:"經濟艙"},
+ {tag:"回程 INBOUND",no:"BR159",date:"2026.12.20 (日)",
+  a:{code:"ICN",city:"仁川 第一航廈",t:"19:45"},b:{code:"TPE",city:"桃園 第二航廈",t:"21:40"},air:"長榮航空",cls:"經濟艙 · 787-10"}
+];
+const CHECKS = [
+ {n:"01",h:"交通卡",p:"買 T-money 或 WOWPASS，地鐵、AREX 一般列車、便利商店都能刷。"},
+ {n:"02",h:"下載 Naver Map",p:"Google 地圖在韓國導航不準，頁面上的「地圖」按鈕會開 Naver Map。"},
+ {n:"03",h:"確認療程後注意事項",p:"跟診所確認做完後幾天不能做什麼（三溫暖、喝酒、日曬、化妝等）。"},
+ {n:"04",h:"準備韓元現金",p:"路邊攤、傳統市場多半只收現金，帶一些小鈔。"},
+ {n:"05",h:"護照帶著",p:"Olive Young 等退稅店結帳時出示護照，可以直接退稅或拿退稅單。"},
+ {n:"06",h:"保暖",p:"12 月的首爾很冷，帽子、手套、暖暖包都帶上。"}
+];
+
+/* ================= 地圖（Naver Map） ================= */
+const PLACES = {
+  "抵達仁川機場":"인천국제공항 제1여객터미널",
+  "BR159 仁川起飛":"인천국제공항 제1여객터미널",
+  "OREO CHACHA STAY 寄放行李":"서울 마포구 동교동 156-2",
+  "回住宿拿行李":"서울 마포구 동교동 156-2",
+  "退房，寄放行李":"서울 마포구 동교동 156-2",
+  "OREO CHACHA STAY":"서울 마포구 동교동 156-2",
+  "宋家馬鈴薯排骨湯 송가네감자탕":"송가네감자탕 본점",
+  "延南燕子 연남제비":"연남제비",
+  "給豚的男人 돈주는남자":"돈주는남자 본점",
+  "蜜豬家 꿀돼지집":"서울 마포구 동교로 236",
+  "山清黑豬 산청엔 흑돼지":"산청엔흑돼지 망원",
+  "弘大 24 小時火爐汗蒸幕":"서울 서대문구 신촌로 1 쓰리알유시티",
+  "逛弘大、Check-in":"홍대 걷고싶은거리",
+  "Anthracite 合井店":"앤트러사이트 합정",
+  "Cafe Layered 延南店":"카페레이어드 연남점",
+  "弘大街頭小吃巷":"홍익로3길",
+  "Olive Young 弘大中央店":"올리브영 홍대중앙점",
+  "Bright Skin Clinic 브라이트피부과":"브라이트피부과의원 당산로 118",
+  "全州本家黃豆芽湯飯 전주본가콩나물국밥":"서울 영등포구 국제금융로6길 17",
+  "The Hyundai Seoul 더현대 서울":"더현대 서울",
+  "外帶 Puradak 弘大店":"푸라닭 홍대점",
+  "百濟蔘雞湯 백제삼계탕":"백제삼계탕 명동",
+  "明洞 Olive Young":"올리브영 명동 플래그십",
+  "Verish 聖水旗艦店":"서울 성동구 연무장길 36",
+  "IOLO 이올로":"서울 성동구 서울숲6길 15-1",
+  "Onion 聖水":"어니언 성수",
+  "29CM 聖水店":"29CM 성수",
+  "明洞街頭小吃":"명동길",
+  "新堂洞辣炒年糕街":"마복림할머니떡볶이",
+  "金豬食堂 금돼지식당":"금돼지식당",
+  "望遠市場（選配）":"망원시장",
+  "驛前會館 역전회관":"역전회관 마포",
+  "Ugly Bakery（望遠市場）":"어글리베이커리",
+  "望遠市場・韓式炸雞塊 Dakgangjeong":"망원시장",
+  "OSULLOC（The Hyundai B1）":"더현대 서울",
+  "Bright Skin Clinic":"브라이트피부과의원 당산로 118"
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mapUrl = q => "https://map.naver.com/p/search/"+encodeURIComponent(q);
+const mapA = k => PLACES[k] ? ` <a class="maplink" href="${mapUrl(PLACES[k])}" target="_blank" rel="noopener" aria-label="在 Naver Map 開啟 ${esc(k)}">地圖 ↗</a>` : "";
+
+/* ================= render ================= */
+const $ = s => document.querySelector(s);
+let current = 0;
+
+function todayIndex(){
+  const t = new Date();
+  const iso = t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  return DAYS.findIndex(d => d.iso === iso);
+}
+function renderPills(){
+  const ti = todayIndex();
+  $("#days").innerHTML = DAYS.map((d,i)=>
+    `<button class="pill${i===ti?" today":""}" role="tab" aria-selected="${i===current}" data-i="${i}"><b>${d.date}</b>${d.dow}</button>`).join("");
+}
+function tagClass(t){ return /已預約|免費/.test(t) ? "g" : /排隊|必吃/.test(t) ? "r" : ""; }
+const NOTE_GROUPS = [["r","肉","備選烤肉"],["c","咖","附近咖啡廳"],["s","吃","必吃小吃"],["b","買","伴手禮"]];
+function renderPlan(){
+  const d = DAYS[current];
+  const notes = NOTE_GROUPS.map(([k,ic,label])=>{
+    const rows = (d.notes||[]).filter(x=>x[0]===k);
+    if(!rows.length) return "";
+    return `<div class="tips"><h4><i class="${k}">${ic}</i>${label}</h4><ul>${
+      rows.map(t=>`<li><b>${esc(t[1])}</b>${mapA(t[1])}　${esc(t[2])}</li>`).join("")}</ul></div>`;
+  }).join("");
+  $("#view-plan").innerHTML = `
+    <div class="dayhead">
+      <div class="kicker">DAY ${d.n} · ${d.date} (${d.dow})</div>
+      <h2>${esc(d.title)}</h2>
+      <div class="meta">${esc(d.sub)}</div>
+    </div>
+    <div class="timeline">
+      ${d.items.map(it=>`
+        <div class="item${it.warn?" warn":""}"><span class="dot"></span>
+          <div class="time">${it.t}</div>
+          <div class="card">
+            <h3>${esc(it.a)}${mapA(it.a)}</h3>
+            ${it.n?`<p class="${it.warn?"flag":""}">${esc(it.n)}</p>`:""}
+            ${it.tags?`<div class="tagrow">${it.tags.map(t=>`<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join("")}</div>`:""}
+          </div>
+        </div>`).join("")}
+    </div>
+    ${d.stay ? `<div class="stay">今晚住　<b>${esc(d.stay)}</b></div>` : ""}
+    ${d.foot?`<div class="foot"><b>小提醒　</b>${esc(d.foot)}</div>`:""}
+    ${notes}`;
+}
+function renderRoute(){
+  $("#view-route").innerHTML = `
+    <div class="seg" id="routeseg">
+      <button data-sub="legs" aria-selected="true">我的路段</button>
+      <button data-sub="trip" aria-selected="false">這趟路線</button>
+      <button data-sub="full" aria-selected="false">完整地鐵圖</button>
+    </div>
+    <div id="sub-legs"></div>
+    <div id="sub-map" hidden>
+      <div class="mapwrap" id="mapwrap"><img id="mapimg" alt="首爾地鐵路線圖">
+        <div class="mapctl">
+          <button data-z="in" aria-label="放大">＋</button>
+          <button data-z="out" aria-label="縮小">－</button>
+          <button data-z="reset" class="rs" aria-label="重設">重設</button>
+        </div>
+      </div>
+      <p class="maptip" id="maptip"></p>
+    </div>`;
+  $("#sub-legs").innerHTML = RIDES.map(g=>`
+    <div class="grouphead">${esc(g.day)}</div>
+    ${g.legs.map(lg=>`
+      <div class="leg">
+        <div class="od"><span class="hm">${esc(lg.h)}</span><span>${esc(lg.f)}</span></div>
+        <div class="lines">${lg.l.map(x=>`<span class="ln"><i style="background:${x.c}"></i>${esc(x.n)}</span>`).join("")}</div>
+        ${lg.n?`<p class="${lg.flag?"flag":""}">${esc(lg.n)}</p>`:""}
+      </div>`).join("")}`).join("")
+    + `<p class="hint">地鐵站名以 Naver Map 顯示為準。T-money／WOWPASS 可以刷地鐵和 AREX 一般列車。</p>`;
+
+  $("#routeseg").addEventListener("click", e=>{
+    const b = e.target.closest("[data-sub]"); if(!b) return;
+    document.querySelectorAll("#routeseg button").forEach(x=>x.setAttribute("aria-selected", String(x===b)));
+    $("#sub-legs").hidden = b.dataset.sub !== "legs";
+    $("#sub-map").hidden  = b.dataset.sub === "legs";
+    if(b.dataset.sub !== "legs") showMap(b.dataset.sub);
+    window.scrollTo({top:0});
+  });
+  initMap();
+}
+
+/* ---- 可縮放地圖 ---- */
+let fitMap = ()=>{};
+let showMap = ()=>{};
+const MAPS = {
+  trip:{src:"route-map.svg",w:1780,h:1080,alt:"這趟行程會搭的首爾地鐵路線示意圖",tip:"雙指縮放、單指拖曳，點兩下回到全圖。紅框是這趟要去的地方，只畫行程會用到的站。"},
+  full:{src:"full-map.jpg?v=2",w:2655,h:2685,alt:"首爾地鐵完整路線圖（簡繁中文）",tip:"雙指縮放、單指拖曳，點兩下回到全圖。首爾市官方路線圖，簡繁中文並列。"}
+};
+function initMap(){
+  const wrap = $("#mapwrap"), img = $("#mapimg");
+  let base = 1, sc = 1, tx = 0, ty = 0, ready = false;
+  let IW = 1780, IH = 1080;
+  const apply = ()=>{ img.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`; };
+  function clamp(){
+    const w = IW*sc, h = IH*sc, cw = wrap.clientWidth, ch = wrap.clientHeight;
+    tx = w <= cw ? (cw-w)/2 : Math.min(0, Math.max(cw-w, tx));
+    ty = h <= ch ? (ch-h)/2 : Math.min(0, Math.max(ch-h, ty));
+  }
+  function reset(){
+    if(!wrap.clientWidth) return;
+    base = Math.min(wrap.clientWidth/IW, wrap.clientHeight/IH);
+    sc = base; tx = 0; ty = 0; clamp(); apply();
+  }
+  fitMap = ()=>{ ready = true; requestAnimationFrame(reset); };
+  function zoom(f, cx, cy){
+    const ns = Math.min(base*8, Math.max(base, sc*f)), r = ns/sc;
+    tx = cx-(cx-tx)*r; ty = cy-(cy-ty)*r; sc = ns; clamp(); apply();
+  }
+  showMap = kind=>{
+    const m = MAPS[kind];
+    IW = m.w; IH = m.h;
+    img.style.width = IW+"px"; img.style.height = IH+"px";
+    if(img.getAttribute("src") !== m.src) img.src = m.src;
+    img.alt = m.alt; $("#maptip").textContent = m.tip;
+    ready = true; requestAnimationFrame(reset);
+  };
+
+  const rect = ()=>wrap.getBoundingClientRect();
+  const dist = t => Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY);
+  let last = null, d0 = 0, mid = null, tapAt = 0;
+  wrap.addEventListener("touchstart", e=>{
+    if(e.touches.length === 1){
+      last = {x:e.touches[0].clientX, y:e.touches[0].clientY}; d0 = 0;
+      const now = Date.now();
+      if(now - tapAt < 300){ reset(); tapAt = 0; } else { tapAt = now; }
+    }else if(e.touches.length === 2){
+      const r = rect(); d0 = dist(e.touches); last = null;
+      mid = {x:(e.touches[0].clientX+e.touches[1].clientX)/2-r.left, y:(e.touches[0].clientY+e.touches[1].clientY)/2-r.top};
+    }
+  }, {passive:true});
+  wrap.addEventListener("touchmove", e=>{
+    if(!ready) return;
+    e.preventDefault();
+    if(e.touches.length === 1 && last){
+      tx += e.touches[0].clientX-last.x; ty += e.touches[0].clientY-last.y;
+      last = {x:e.touches[0].clientX, y:e.touches[0].clientY}; clamp(); apply();
+    }else if(e.touches.length === 2 && d0){
+      const d1 = dist(e.touches); zoom(d1/d0, mid.x, mid.y); d0 = d1;
+    }
+  }, {passive:false});
+  let drag = null;
+  wrap.addEventListener("mousedown", e=>{ drag = {x:e.clientX, y:e.clientY}; });
+  window.addEventListener("mousemove", e=>{ if(!drag) return; tx += e.clientX-drag.x; ty += e.clientY-drag.y; drag = {x:e.clientX, y:e.clientY}; clamp(); apply(); });
+  window.addEventListener("mouseup", ()=>{ drag = null; });
+  wrap.addEventListener("dblclick", reset);
+  wrap.addEventListener("wheel", e=>{
+    if(!ready) return;
+    e.preventDefault();
+    const r = rect(); zoom(e.deltaY < 0 ? 1.12 : 1/1.12, e.clientX-r.left, e.clientY-r.top);
+  }, {passive:false});
+  wrap.querySelector(".mapctl").addEventListener("click", e=>{
+    const b = e.target.closest("[data-z]"); if(!b || !ready) return;
+    const cw = wrap.clientWidth/2, ch = wrap.clientHeight/2;
+    if(b.dataset.z === "in") zoom(1.6, cw, ch);
+    else if(b.dataset.z === "out") zoom(1/1.6, cw, ch);
+    else reset();
+  });
+  window.addEventListener("resize", ()=>{ if(ready && !$("#sub-map").hidden) reset(); });
+}
+function countDone(){ return COLLECT.flatMap(g=>g.items).filter(i=>store.get("sl:"+i.id)==="1").length; }
+function renderCollect(){
+  const total = COLLECT.reduce((a,g)=>a+g.items.length,0);
+  const done = countDone();
+  $("#view-collect").innerHTML = `
+    <div class="progress">
+      <div class="n">${done}<span> / ${total}</span></div>
+      <div class="lbl">美食、小吃與體驗收集進度</div>
+      <div class="bar"><i style="width:${Math.round(done/total*100)}%"></i></div>
+    </div>
+    ${COLLECT.map(g=>`
+      <div class="grouphead">${esc(g.group)} <small>${g.items.length} 項</small></div>
+      ${g.items.map(i=>{
+        const on = store.get("sl:"+i.id)==="1";
+        return `<div class="get" role="button" tabindex="0" data-get="${i.id}" aria-pressed="${on}">
+          <div class="nm">${esc(i.nm)}</div>${i.sub?`<div class="sub">${esc(i.sub)}</div>`:""}
+          <div class="where">${esc(i.where)}</div>
+          <span class="seal" aria-hidden="true">讚</span></div>`;
+      }).join("")}`).join("")}`;
+}
+function renderInfo(){
+  $("#view-info").innerHTML = `
+    <div class="grouphead">班機 <small>訂位代號 EZAYDP</small></div>
+    ${FLIGHTS.map(f=>`
+      <div class="pass">
+        <div class="top"><span class="tag2">${esc(f.tag)}</span><span class="no">${esc(f.no)}</span></div>
+        <div class="route">
+          <div class="ap"><div class="code">${f.a.code}</div><div class="city">${esc(f.a.city)}</div><div class="hm">${f.a.t}</div></div>
+          <div class="mid">✈</div>
+          <div class="ap r"><div class="code">${f.b.code}</div><div class="city">${esc(f.b.city)}</div><div class="hm">${f.b.t}</div></div>
+        </div>
+        <div class="strip">
+          <div>日期<b>${esc(f.date)}</b></div>
+          <div>航空<b>${esc(f.air)}</b></div>
+          <div>艙等<b>${esc(f.cls)}</b></div>
+        </div>
+      </div>`).join("")}
+    <p class="hint">時間都是當地時間，首爾比台灣快 1 小時。</p>
+
+    <div class="grouphead">住宿</div>
+    <div class="hotel">
+      <h4>OREO CHACHA STAY${mapA("OREO CHACHA STAY")}</h4>
+      <div class="zh">弘大入口站走路 1 分鐘・整間獨享</div>
+      <div class="nights">12/17 (四) – 12/20 (日)　共 3 晚</div>
+      <dl class="kv">
+        <dt>地址</dt><dd>마포구 동교동 156-2 #1603</dd>
+        <dt>房型</dt><dd>1 間臥室、2 張床、1 間浴室，有廚房、洗衣機</dd>
+        <dt>行李</dt><dd>可以免費寄放，第一天和最後一天都用得到</dd>
+      </dl>
+    </div>
+
+    <div class="grouphead">醫美預約</div>
+    <div class="hotel">
+      <h4>Bright Skin Clinic 브라이트피부과의원${mapA("Bright Skin Clinic")}</h4>
+      <div class="nights">12/18 (五) 10:30</div>
+      <dl class="kv">
+        <dt>地址</dt><dd>서울 영등포구 당산로 118, 6층 602호</dd>
+        <dt>怎麼去</dt><dd>2 號線永登浦區廳站 5 號出口，一樓是 Twosome Place</dd>
+        <dt>電話</dt><dd>02-6953-5730</dd>
+        <dt>週五</dt><dd>10:00–19:30</dd>
+      </dl>
+    </div>
+    <div class="alert">
+      <h4>療程後</h4>
+      幾天內能不能泡三溫暖、喝酒、曬太陽、化妝，<b>以醫生當天交代為準</b>。汗蒸幕已經排在療程前一天。
+    </div>
+
+    <div class="grouphead">出發前必辦 <small>${CHECKS.length} 項</small></div>
+    ${CHECKS.map(c=>`<div class="note"><h4><i>${c.n}</i>${esc(c.h)}</h4><p>${esc(c.p)}</p></div>`).join("")}
+
+    <div class="grouphead">要排隊的店</div>
+    <div class="note"><h4><i>排</i>金豬食堂</h4><p>不能訂位，尖峰時段過後門口還是常排隊。<b>12/19 17:00 前到</b>。</p></div>
+    <div class="note"><h4><i>排</i>全州本家黃豆芽湯飯</h4><p>證券區 11:30 就開始午休，<b>13:00 左右到</b>剛好避開。</p></div>
+    <div class="note"><h4><i>排</i>百濟蔘雞湯</h4><p>午餐、晚餐時段要排隊，<b>開門後早點到</b>。</p></div>`;
+}
+function renderNow(){
+  const ti = todayIndex(), t = new Date();
+  let txt;
+  if(ti < 0){
+    const diff = Math.ceil((new Date("2026-12-17T00:00:00") - t)/86400000);
+    txt = diff > 0 ? `出發倒數 <b>${diff}</b> 天` : "旅程已結束，辛苦了";
+  }else{
+    const d = DAYS[ti];
+    const hhmm = String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");
+    const next = d.items.find(i => i.t > hhmm);
+    txt = next ? `Day ${d.n} · 下一站 <b>${esc(next.a)}</b> ${next.t}` : `Day ${d.n} · 今天的行程都跑完了`;
+  }
+  $("#nowline").innerHTML = txt;
+}
+function toast(m){ const el=$("#toast"); el.textContent=m; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),1400); }
+
+$("#days").addEventListener("click", e=>{
+  const b = e.target.closest(".pill"); if(!b) return;
+  current = +b.dataset.i; renderPills(); renderPlan();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+function toggleGet(b){
+  const k = "sl:"+b.dataset.get, on = store.get(k)==="1";
+  store.set(k, on ? "0" : "1");
+  b.setAttribute("aria-pressed", String(!on));
+  const total = COLLECT.reduce((a,g)=>a+g.items.length,0), done = countDone();
+  $(".progress .n").innerHTML = `${done}<span> / ${total}</span>`;
+  $(".bar i").style.width = Math.round(done/total*100)+"%";
+  if(!on) toast("收集 +1");
+}
+$("#view-collect").addEventListener("click", e=>{
+  const b = e.target.closest("[data-get]"); if(b) toggleGet(b);
+});
+$("#view-collect").addEventListener("keydown", e=>{
+  if(e.key!=="Enter" && e.key!==" ") return;
+  const b = e.target.closest("[data-get]"); if(b){ e.preventDefault(); toggleGet(b); }
+});
+document.querySelectorAll(".tabbar button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-selected", String(b===btn)));
+    const tab = btn.dataset.tab;
+    ["plan","route","collect","info"].forEach(t=>{ $("#view-"+t).hidden = (t!==tab); });
+    $("#days").style.display = tab==="plan" ? "flex" : "none";
+    if(tab==="collect") renderCollect();
+    window.scrollTo({top:0});
+  });
+});
+
+const ti0 = todayIndex();
+current = ti0 >= 0 ? ti0 : 0;
+renderPills(); renderPlan(); renderRoute(); renderCollect(); renderInfo(); renderNow();
+setInterval(renderNow, 60000);
+}
+</script>
+</body>
+</html>

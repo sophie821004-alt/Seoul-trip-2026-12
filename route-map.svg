@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="1080" viewBox="0 0 1780 1080" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+<rect width="1780" height="1080" fill="#F7F8FA"/>
+<path d="M0 640 C 250 610, 420 650, 560 700 S 1000 610, 1250 640 S 1600 780, 1780 720" fill="none" stroke="#D6E6F5" stroke-width="46" stroke-linecap="round"/>
+<text x="1050" y="650" font-size="20" fill="#9DBBD8" font-weight="700">漢江</text>
+<polyline points="70,170 230,170 360,250 460,340 760,500 920,500" fill="none" stroke="#0065B3" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360,720 360,600 360,470 460,340 580,340 690,340 800,340 910,340 1020,340 1130,340 1240,340 1350,340 1460,340 1540,400 1580,470 1600,540 1590,610 1560,680 1500,750" fill="none" stroke="#00A84D" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360,720 450,790 560,790 660,730 730,660" fill="none" stroke="#996CAC" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="250,410 360,470 450,520 550,530 650,520 760,500" fill="none" stroke="#CD7C2F" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="150" y="150" font-size="16" fill="#0065B3" text-anchor="middle">⋯ 中間略過數站 ⋯</text>
+<circle cx="70" cy="170" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="70" y="210" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">仁川機場 T1</text>
+<text x="70" y="229" font-size="13" fill="#5A6272" text-anchor="middle">인천공항1터미널</text>
+<circle cx="230" cy="170" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="230" y="210" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">金浦機場</text>
+<text x="230" y="229" font-size="13" fill="#5A6272" text-anchor="middle">김포공항</text>
+<circle cx="360" cy="250" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="384" y="256" font-size="19" font-weight="700" fill="#141A24" text-anchor="start">數位媒體城</text>
+<text x="384" y="275" font-size="13" fill="#5A6272" text-anchor="start">디지털미디어시티</text>
+<circle cx="460" cy="340" r="15" fill="#fff" stroke="#141A24" stroke-width="5"/>
+<text x="438" y="310" font-size="19" font-weight="700" fill="#141A24" text-anchor="end">弘大入口</text>
+<text x="438" y="329" font-size="13" fill="#5A6272" text-anchor="end">홍대입구</text>
+<circle cx="760" cy="500" r="15" fill="#fff" stroke="#141A24" stroke-width="5"/>
+<text x="760" y="540" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">孔德</text>
+<text x="760" y="559" font-size="13" fill="#5A6272" text-anchor="middle">공덕</text>
+<circle cx="920" cy="500" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="920" y="540" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">首爾站</text>
+<text x="920" y="559" font-size="13" fill="#5A6272" text-anchor="middle">서울역</text>
+<circle cx="250" cy="410" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="226" y="416" font-size="19" font-weight="700" fill="#141A24" text-anchor="end">望遠</text>
+<text x="226" y="435" font-size="13" fill="#5A6272" text-anchor="end">망원</text>
+<circle cx="360" cy="470" r="15" fill="#fff" stroke="#141A24" stroke-width="5"/>
+<text x="336" y="476" font-size="19" font-weight="700" fill="#141A24" text-anchor="end">合井</text>
+<text x="336" y="495" font-size="13" fill="#5A6272" text-anchor="end">합정</text>
+<circle cx="450" cy="520" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="450" y="560" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">上水</text>
+<text x="450" y="579" font-size="13" fill="#5A6272" text-anchor="middle">상수</text>
+<circle cx="550" cy="530" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="550" y="570" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">廣興倉</text>
+<text x="550" y="589" font-size="13" fill="#5A6272" text-anchor="middle">광흥창</text>
+<circle cx="650" cy="520" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="650" y="560" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">大興</text>
+<text x="650" y="579" font-size="13" fill="#5A6272" text-anchor="middle">대흥</text>
+<circle cx="360" cy="600" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="336" y="606" font-size="19" font-weight="700" fill="#141A24" text-anchor="end">堂山</text>
+<text x="336" y="625" font-size="13" fill="#5A6272" text-anchor="end">당산</text>
+<circle cx="360" cy="720" r="15" fill="#fff" stroke="#141A24" stroke-width="5"/>
+<text x="336" y="726" font-size="19" font-weight="700" fill="#141A24" text-anchor="end">永登浦區廳</text>
+<text x="336" y="745" font-size="13" fill="#5A6272" text-anchor="end">영등포구청</text>
+<circle cx="450" cy="790" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="450" y="830" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">永登浦市場</text>
+<text x="450" y="849" font-size="13" fill="#5A6272" text-anchor="middle">영등포시장</text>
+<circle cx="560" cy="790" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="560" y="830" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">新吉</text>
+<text x="560" y="849" font-size="13" fill="#5A6272" text-anchor="middle">신길</text>
+<circle cx="660" cy="730" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="684" y="736" font-size="19" font-weight="700" fill="#141A24" text-anchor="start">汝矣島</text>
+<text x="684" y="755" font-size="13" fill="#5A6272" text-anchor="start">여의도</text>
+<circle cx="730" cy="660" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="754" y="666" font-size="19" font-weight="700" fill="#141A24" text-anchor="start">汝矣渡口</text>
+<text x="754" y="685" font-size="13" fill="#5A6272" text-anchor="start">여의나루</text>
+<circle cx="580" cy="340" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="580" y="300" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">新村</text>
+<text x="580" y="319" font-size="13" fill="#5A6272" text-anchor="middle">신촌</text>
+<circle cx="690" cy="340" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="690" y="380" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">梨大</text>
+<text x="690" y="399" font-size="13" fill="#5A6272" text-anchor="middle">이대</text>
+<circle cx="800" cy="340" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="800" y="300" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">阿峴</text>
+<text x="800" y="319" font-size="13" fill="#5A6272" text-anchor="middle">아현</text>
+<circle cx="910" cy="340" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="910" y="380" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">忠正路</text>
+<text x="910" y="399" font-size="13" fill="#5A6272" text-anchor="middle">충정로</text>
+<circle cx="1020" cy="340" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1020" y="300" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">市廳</text>
+<text x="1020" y="319" font-size="13" fill="#5A6272" text-anchor="middle">시청</text>
+<circle cx="1130" cy="340" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1130" y="300" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">乙支路入口</text>
+<text x="1130" y="319" font-size="13" fill="#5A6272" text-anchor="middle">을지로입구</text>
+<circle cx="1240" cy="340" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1240" y="380" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">乙支路3街</text>
+<text x="1240" y="399" font-size="13" fill="#5A6272" text-anchor="middle">을지로3가</text>
+<circle cx="1350" cy="340" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1350" y="300" font-size="19" font-weight="700" fill="#141A24" text-anchor="middle">乙支路4街</text>
+<text x="1350" y="319" font-size="13" fill="#5A6272" text-anchor="middle">을지로4가</text>
+<circle cx="1460" cy="340" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1460" y="282" font-size="17" font-weight="700" fill="#141A24" text-anchor="middle">東大門歷史</text><text x="1460" y="302" font-size="17" font-weight="700" fill="#141A24" text-anchor="middle">文化公園</text><text x="1460" y="320" font-size="13" fill="#5A6272" text-anchor="middle">동대문역사문화공원</text>
+<circle cx="1540" cy="400" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1564" y="406" font-size="19" font-weight="700" fill="#141A24" text-anchor="start">新堂</text>
+<text x="1564" y="425" font-size="13" fill="#5A6272" text-anchor="start">신당</text>
+<circle cx="1580" cy="470" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1604" y="476" font-size="19" font-weight="700" fill="#141A24" text-anchor="start">上往十里</text>
+<text x="1604" y="495" font-size="13" fill="#5A6272" text-anchor="start">상왕십리</text>
+<circle cx="1600" cy="540" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1624" y="546" font-size="19" font-weight="700" fill="#141A24" text-anchor="start">往十里</text>
+<text x="1624" y="565" font-size="13" fill="#5A6272" text-anchor="start">왕십리</text>
+<circle cx="1590" cy="610" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1614" y="616" font-size="19" font-weight="700" fill="#141A24" text-anchor="start">漢陽大</text>
+<text x="1614" y="635" font-size="13" fill="#5A6272" text-anchor="start">한양대</text>
+<circle cx="1560" cy="680" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1584" y="686" font-size="19" font-weight="700" fill="#141A24" text-anchor="start">纛島</text>
+<text x="1584" y="705" font-size="13" fill="#5A6272" text-anchor="start">뚝섬</text>
+<circle cx="1500" cy="750" r="9" fill="#fff" stroke="#141A24" stroke-width="3.5"/>
+<text x="1524" y="756" font-size="19" font-weight="700" fill="#141A24" text-anchor="start">聖水</text>
+<text x="1524" y="775" font-size="13" fill="#5A6272" text-anchor="start">성수</text>
+<line x1="460" y1="340" x2="667.0" y2="162.0" stroke="#CD2E3A" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="500" y="130" width="334" height="64" rx="10" fill="#CD2E3A"/>
+<text x="514" y="160" font-size="17" font-weight="700" fill="#fff">住宿 OREO CHACHA</text>
+<text x="514" y="184" font-size="15" font-weight="500" fill="#fff">排骨湯・燕子・汗蒸幕・Puradak</text>
+<line x1="360" y1="720" x2="119.0" y2="642.0" stroke="#CD2E3A" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="20" y="610" width="198" height="64" rx="10" fill="#CD2E3A"/>
+<text x="34" y="640" font-size="17" font-weight="700" fill="#fff">Day 2 醫美診所</text>
+<text x="34" y="664" font-size="15" font-weight="500" fill="#fff">5 號出口</text>
+<line x1="660" y1="730" x2="778.5" y2="842.0" stroke="#CD2E3A" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="620" y="810" width="317" height="64" rx="10" fill="#CD2E3A"/>
+<text x="634" y="840" font-size="17" font-weight="700" fill="#fff">黃豆芽湯飯</text>
+<text x="634" y="864" font-size="15" font-weight="500" fill="#fff">The Hyundai Seoul</text>
+<line x1="1130" y1="340" x2="1098.5" y2="457.0" stroke="#CD2E3A" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="940" y="425" width="317" height="64" rx="10" fill="#CD2E3A"/>
+<text x="954" y="455" font-size="17" font-weight="700" fill="#fff">明洞（走路）</text>
+<text x="954" y="479" font-size="15" font-weight="500" fill="#fff">百濟蔘雞湯・Olive Young</text>
+<line x1="1500" y1="750" x2="1360.5" y2="622.0" stroke="#CD2E3A" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="1270" y="590" width="181" height="64" rx="10" fill="#CD2E3A"/>
+<text x="1284" y="620" font-size="17" font-weight="700" fill="#fff">Verish 聖水</text>
+<text x="1284" y="644" font-size="15" font-weight="500" fill="#fff">IOLO</text>
+<line x1="1540" y1="400" x2="1656.5" y2="282.0" stroke="#CD2E3A" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="1600" y="250" width="113" height="64" rx="10" fill="#CD2E3A"/>
+<text x="1614" y="280" font-size="17" font-weight="700" fill="#fff">金豬食堂</text>
+<text x="1614" y="304" font-size="15" font-weight="500" fill="#fff">辣炒年糕街</text>
+<line x1="250" y1="410" x2="258.0" y2="350.0" stroke="#CD2E3A" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="210" y="330" width="96" height="40" rx="10" fill="#CD2E3A"/>
+<text x="224" y="360" font-size="17" font-weight="700" fill="#fff">望遠市場</text>
+<line x1="70" y1="170" x2="144.5" y2="72.0" stroke="#CD2E3A" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="20" y="40" width="249" height="64" rx="10" fill="#CD2E3A"/>
+<text x="34" y="70" font-size="17" font-weight="700" fill="#fff">BR170 / BR159</text>
+<text x="34" y="94" font-size="15" font-weight="500" fill="#fff">第一航廈</text>
+<rect x="26" y="816" width="270" height="206" rx="14" fill="#fff" stroke="#DFE3EA"/>
+<text x="40" y="842" font-size="17" font-weight="700" fill="#141A24">這趟會搭的路線</text>
+<line x1="40" y1="872" x2="86" y2="872" stroke="#0065B3" stroke-width="10" stroke-linecap="round"/>
+<text x="100" y="878" font-size="16" fill="#141A24">AREX 機場鐵路</text>
+<line x1="40" y1="906" x2="86" y2="906" stroke="#00A84D" stroke-width="10" stroke-linecap="round"/>
+<text x="100" y="912" font-size="16" fill="#141A24">2 號線</text>
+<line x1="40" y1="940" x2="86" y2="940" stroke="#996CAC" stroke-width="10" stroke-linecap="round"/>
+<text x="100" y="946" font-size="16" fill="#141A24">5 號線</text>
+<line x1="40" y1="974" x2="86" y2="974" stroke="#CD7C2F" stroke-width="10" stroke-linecap="round"/>
+<text x="100" y="980" font-size="16" fill="#141A24">6 號線</text>
+<text x="40" y="1012" font-size="13" fill="#8E95A3">示意圖，只畫行程用到的站</text>
+</svg>
