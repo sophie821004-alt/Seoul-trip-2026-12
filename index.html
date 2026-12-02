@@ -128,9 +128,8 @@ main{padding:18px var(--pad) 26px;max-width:640px;margin:0 auto}
 #lb .lbbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#fff;font-size:13px}
 #lb .lbbar button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
 #lbt{font-size:12px;flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 8px}
-#lb .lbscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
-#lb .lbscroll img{display:block;width:100%;margin:0 auto}
-#lb.zoom .lbscroll img{width:220%;max-width:none}
+#lb .lbscroll{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+#lb .lbscroll img{position:absolute;left:0;top:0;width:1206px;height:1508px;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
 .get[aria-pressed="true"] .nm{color:var(--ink-60)}
 .get[aria-pressed="true"] .seal{opacity:.92;transform:rotate(-9deg) scale(1)}
 
@@ -712,10 +711,10 @@ const OY_AWARDS = ["總覽","護膚①：化妝水／精華／面霜／面膜","
 let lbIdx = 0;
 function openLb(k){
   lbIdx = (k+OY_AWARDS.length)%OY_AWARDS.length;
-  const lb = $("#lb"); lb.classList.remove("zoom");
+  const lb = $("#lb");
   $("#lbimg").src = `oy/awards-${lbIdx+1}.jpg`; $("#lbimg").alt = "Olive Young Awards 2026："+OY_AWARDS[lbIdx];
   $("#lbt").textContent = `${lbIdx+1} / ${OY_AWARDS.length}　${OY_AWARDS[lbIdx]}`;
-  lb.hidden = false; $("#lb .lbscroll").scrollTo(0,0);
+  lb.hidden = false; requestAnimationFrame(()=>lbZoom.reset());
 }
 function countDone(){ return COLLECT.flatMap(g=>g.items).filter(i=>store.get("sl:"+i.id)==="1").length; }
 function renderCollect(){
@@ -858,15 +857,69 @@ setInterval(renderNow, 60000);
 <div id="lb" hidden role="dialog" aria-label="Olive Young Awards 2026 大圖">
   <div class="lbbar"><button type="button" data-lbgo="-1">‹ 上一張</button><span id="lbt"></span><button type="button" data-lbgo="1">下一張 ›</button></div>
   <div class="lbscroll"><img id="lbimg" alt=""></div>
-  <div class="lbbar"><span style="color:#9FB1CC;font-size:11.5px">點圖片放大／縮回</span><button type="button" data-lbclose>關閉 ✕</button></div>
+  <div class="lbbar"><span style="color:#9FB1CC;font-size:11.5px">雙指縮放、單指拖曳，點兩下還原</span><button type="button" data-lbclose>關閉 ✕</button></div>
 </div>
 <script>
 document.getElementById("lb").addEventListener("click", e=>{
   const lb = document.getElementById("lb");
   const go = e.target.closest("[data-lbgo]"); if(go){ openLb(lbIdx + +go.dataset.lbgo); return; }
   if(e.target.closest("[data-lbclose]")){ lb.hidden = true; return; }
-  if(e.target.id === "lbimg") lb.classList.toggle("zoom");
 });
+const lbZoom = (()=>{
+  const wrap = document.querySelector("#lb .lbscroll"), img = document.getElementById("lbimg");
+  const IW = 1206, IH = 1508;
+  let base = 1, sc = 1, tx = 0, ty = 0;
+  const apply = ()=>{ img.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`; };
+  function clamp(){
+    const w = IW*sc, h = IH*sc, cw = wrap.clientWidth, ch = wrap.clientHeight;
+    tx = w <= cw ? (cw-w)/2 : Math.min(0, Math.max(cw-w, tx));
+    ty = h <= ch ? (ch-h)/2 : Math.min(0, Math.max(ch-h, ty));
+  }
+  function reset(){
+    if(!wrap.clientWidth) return;
+    base = Math.min(wrap.clientWidth/IW, wrap.clientHeight/IH);
+    sc = base; tx = 0; ty = 0; clamp(); apply();
+  }
+  function zoom(f, cx, cy){
+    const ns = Math.min(base*6, Math.max(base, sc*f)), r = ns/sc;
+    tx = cx-(cx-tx)*r; ty = cy-(cy-ty)*r; sc = ns; clamp(); apply();
+  }
+  const rect = ()=>wrap.getBoundingClientRect();
+  const dist = t => Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY);
+  let last = null, d0 = 0, mid = null, tapAt = 0;
+  wrap.addEventListener("touchstart", e=>{
+    if(e.touches.length === 1){
+      last = {x:e.touches[0].clientX, y:e.touches[0].clientY}; d0 = 0;
+      const now = Date.now();
+      if(now - tapAt < 300){
+        const r = rect();
+        if(sc > base*1.05) reset(); else zoom(2.5, last.x-r.left, last.y-r.top);
+        tapAt = 0;
+      } else tapAt = now;
+    }else if(e.touches.length === 2){
+      const r = rect(); d0 = dist(e.touches); last = null;
+      mid = {x:(e.touches[0].clientX+e.touches[1].clientX)/2-r.left, y:(e.touches[0].clientY+e.touches[1].clientY)/2-r.top};
+    }
+  }, {passive:true});
+  wrap.addEventListener("touchmove", e=>{
+    e.preventDefault();
+    if(e.touches.length === 1 && last){
+      tx += e.touches[0].clientX-last.x; ty += e.touches[0].clientY-last.y;
+      last = {x:e.touches[0].clientX, y:e.touches[0].clientY}; clamp(); apply();
+    }else if(e.touches.length === 2 && d0){
+      const d1 = dist(e.touches); zoom(d1/d0, mid.x, mid.y); d0 = d1;
+    }
+  }, {passive:false});
+  wrap.addEventListener("touchend", e=>{ if(e.touches.length === 1){ last = {x:e.touches[0].clientX, y:e.touches[0].clientY}; d0 = 0; } });
+  let drag = null;
+  wrap.addEventListener("mousedown", e=>{ e.preventDefault(); drag = {x:e.clientX, y:e.clientY}; });
+  window.addEventListener("mousemove", e=>{ if(!drag) return; tx += e.clientX-drag.x; ty += e.clientY-drag.y; drag = {x:e.clientX, y:e.clientY}; clamp(); apply(); });
+  window.addEventListener("mouseup", ()=>{ drag = null; });
+  wrap.addEventListener("dblclick", e=>{ const r = rect(); if(sc > base*1.05) reset(); else zoom(2.5, e.clientX-r.left, e.clientY-r.top); });
+  wrap.addEventListener("wheel", e=>{ e.preventDefault(); const r = rect(); zoom(e.deltaY < 0 ? 1.12 : 1/1.12, e.clientX-r.left, e.clientY-r.top); }, {passive:false});
+  window.addEventListener("resize", ()=>{ if(!document.getElementById("lb").hidden) reset(); });
+  return {reset};
+})();
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.getElementById("lb").hidden = true; });
 </script>
 </body>
