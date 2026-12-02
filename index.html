@@ -118,6 +118,19 @@ main{padding:18px var(--pad) 26px;max-width:640px;margin:0 auto}
   opacity:0;transform:rotate(-16deg) scale(1.5);transition:opacity .18s ease,transform .28s cubic-bezier(.2,1.4,.4,1)}
 .seal::before{content:"";position:absolute;inset:4px;border:1px solid var(--verm);border-radius:50%;opacity:.55}
 .get[aria-pressed="true"]{background:#FBF6F6}
+.oygal{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+.oygal button{border:0;padding:0;background:var(--paper);border-radius:12px;overflow:hidden;cursor:pointer;
+  box-shadow:0 1px 2px rgba(22,36,58,.06);display:block}
+.oygal img{display:block;width:100%;aspect-ratio:1206/1508;object-fit:cover}
+.oygal span{display:block;font-size:11.5px;color:var(--ink-60);padding:7px 9px;text-align:left}
+#lb{position:fixed;inset:0;z-index:99;background:rgba(10,14,20,.94);display:flex;flex-direction:column}
+#lb[hidden]{display:none}
+#lb .lbbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#fff;font-size:13px}
+#lb .lbbar button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+#lbt{font-size:12px;flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 8px}
+#lb .lbscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+#lb .lbscroll img{display:block;width:100%;margin:0 auto}
+#lb.zoom .lbscroll img{width:220%;max-width:none}
 .get[aria-pressed="true"] .nm{color:var(--ink-60)}
 .get[aria-pressed="true"] .seal{opacity:.92;transform:rotate(-9deg) scale(1)}
 
@@ -419,34 +432,7 @@ const COLLECT = [
   {id:"h3",nm:"頭皮 3. Lilyeve",sub:"外泌體頭皮刷頭安瓶、3D 蓬鬆洗髮露",where:"落髮 · 3 份推薦"},
   {id:"h4",nm:"頭皮 4. ROOTON 甦活植萃系列",sub:"頭皮洗髮精、頭皮噴霧",where:"落髮 · 2 份推薦"},
   {id:"h5",nm:"頭皮 5. VT PDRN 頭皮安瓶",sub:"微針型頭皮精華",where:"落髮 · 2 份推薦"}
- ]},
- {group:"必吃清單",items:[
-  {id:"f1",nm:"馬鈴薯排骨湯＋炒飯",sub:"宋家馬鈴薯排骨湯",where:"弘大 · 12/17"},
-  {id:"f2",nm:"布帳馬車＋路邊攤",sub:"魚板串、辣炒年糕、血腸",where:"弘大 · 12/17"},
-  {id:"f3",nm:"Puradak 韓式炸雞",sub:"醬油大蒜口味",where:"弘大 · 12/19 宵夜"},
-  {id:"f4",nm:"冷蕎麥麵＋蕎麥煎餅捲",sub:"光化門美進（必比登）",where:"光化門 · 12/18 晚餐"},
-  {id:"f8",nm:"元祖脆骨肉＋大醬湯",sub:"堂山脆骨 당산오돌",where:"永登浦區廳 · 12/18 午餐"},
-  {id:"f5",nm:"梅花＋項頸肉炭烤",sub:"南營豚 聖水店",where:"聖水 · 12/19"},
-  {id:"f6",nm:"北韓式蔘雞白飯",sub:"無垢屋",where:"聖水 · 12/19"},
-  {id:"f7",nm:"薄脆烤牛肉",sub:"驛前會館",where:"麻浦 · 12/20"}
- ]},
- {group:"街頭小吃",items:[
-  {id:"s1",nm:"魚板串配熱湯",sub:"",where:"弘大 / 望遠市場"},
-  {id:"s2",nm:"黑糖餅 Hotteok",sub:"",where:"弘大 / 望遠市場"},
-  {id:"s3",nm:"辣炒年糕",sub:"路邊攤、小吃巷",where:"弘大 / 望遠市場"},
-  {id:"s4",nm:"雞蛋糕、鯛魚燒",sub:"冬天限定",where:"弘大"},
-  {id:"s5",nm:"韓式炸雞塊 Dakgangjeong",sub:"",where:"望遠市場"}
- ]},
- {group:"體驗＋伴手禮",items:[
-  {id:"e1",nm:"汗蒸幕",sub:"弘大 24 小時火爐汗蒸幕",where:"12/17"},
-  {id:"e2",nm:"醫美療程",sub:"Bright Skin Clinic",where:"12/18"},
-  {id:"e3",nm:"Olive Young 掃貨",sub:"美妝＋K-food 零食",where:"弘大 / 聖水"},
-  {id:"e8",nm:"寶可夢樹村",sub:"清溪川長通橋 · 18:00–23:00",where:"12/18 晚上"},
-  {id:"e4",nm:"Verish",sub:"聖水旗艦店",where:"12/19"},
-  {id:"e7",nm:"IOLO 針織",sub:"聖水 · 首爾林",where:"12/19"},
-  {id:"e6",nm:"海苔、即溶咖啡、泡麵",sub:"送人用",where:"Olive Young / 望遠市場"}
  ]}
-
 ];
 
 /* ================= 資訊 ================= */
@@ -722,6 +708,15 @@ function initMap(){
   });
   window.addEventListener("resize", ()=>{ if(ready && !$("#sub-map").hidden) reset(); });
 }
+const OY_AWARDS = ["總覽","護膚①：化妝水／精華／面霜／面膜","護膚②：棉片／防曬／潔面","彩妝①：眼妝／眼影／底妝／氣墊","彩妝②：腮紅／唇妝／唇部護理","生活②：護手／洗髮／護髮／造型","健康：健康食品／瘦身／食品／貼布","每日護理①：口腔／女性／男士"];
+let lbIdx = 0;
+function openLb(k){
+  lbIdx = (k+OY_AWARDS.length)%OY_AWARDS.length;
+  const lb = $("#lb"); lb.classList.remove("zoom");
+  $("#lbimg").src = `oy/awards-${lbIdx+1}.jpg`; $("#lbimg").alt = "Olive Young Awards 2026："+OY_AWARDS[lbIdx];
+  $("#lbt").textContent = `${lbIdx+1} / ${OY_AWARDS.length}　${OY_AWARDS[lbIdx]}`;
+  lb.hidden = false; $("#lb .lbscroll").scrollTo(0,0);
+}
 function countDone(){ return COLLECT.flatMap(g=>g.items).filter(i=>store.get("sl:"+i.id)==="1").length; }
 function renderCollect(){
   const total = COLLECT.reduce((a,g)=>a+g.items.length,0);
@@ -729,7 +724,7 @@ function renderCollect(){
   $("#view-collect").innerHTML = `
     <div class="progress">
       <div class="n">${done}<span> / ${total}</span></div>
-      <div class="lbl">美食、小吃、體驗與購物清單進度</div>
+      <div class="lbl">Olive Young 購物清單進度</div>
       <div class="bar"><i style="width:${Math.round(done/total*100)}%"></i></div>
     </div>
     ${COLLECT.map(g=>`
@@ -741,7 +736,12 @@ function renderCollect(){
           <div class="nm">${esc(i.nm)}</div>${i.sub?`<div class="sub">${esc(i.sub)}</div>`:""}
           <div class="where">${esc(i.where)}</div>
           <span class="seal" aria-hidden="true">讚</span></div>`;
-      }).join("")}`).join("")}`;
+      }).join("")}`).join("")}
+    <div class="oysec">
+    <div class="grouphead">Olive Young Awards 2026 得獎名單 <small>${OY_AWARDS.length} 張</small></div>
+    <p class="hint" style="margin:-4px 0 10px">2026.11.29 官方公布，各類別第 1～3 名＋MD's Pick。點圖片看大圖，大圖再點一下可以放大。圖片整理：韓迷代購 buykgoodshk。</p>
+    <div class="oygal">${OY_AWARDS.map((t,k)=>`<button type="button" data-lb="${k}"><img src="oy/awards-${k+1}.jpg" alt="Olive Young Awards 2026：${esc(t)}" loading="lazy" onerror="this.closest('.oysec').hidden=true"><span>${esc(t)}</span></button>`).join("")}</div>
+    </div>`;
 }
 function renderInfo(){
   $("#view-info").innerHTML = `
@@ -831,6 +831,7 @@ function toggleGet(b){
   if(!on) toast("收集 +1");
 }
 $("#view-collect").addEventListener("click", e=>{
+  const g = e.target.closest("[data-lb]"); if(g){ openLb(+g.dataset.lb); return; }
   const b = e.target.closest("[data-get]"); if(b) toggleGet(b);
 });
 $("#view-collect").addEventListener("keydown", e=>{
@@ -853,6 +854,20 @@ current = ti0 >= 0 ? ti0 : 0;
 renderPills(); renderPlan(); renderRoute(); renderCollect(); renderInfo(); renderNow();
 setInterval(renderNow, 60000);
 }
+</script>
+<div id="lb" hidden role="dialog" aria-label="Olive Young Awards 2026 大圖">
+  <div class="lbbar"><button type="button" data-lbgo="-1">‹ 上一張</button><span id="lbt"></span><button type="button" data-lbgo="1">下一張 ›</button></div>
+  <div class="lbscroll"><img id="lbimg" alt=""></div>
+  <div class="lbbar"><span style="color:#9FB1CC;font-size:11.5px">點圖片放大／縮回</span><button type="button" data-lbclose>關閉 ✕</button></div>
+</div>
+<script>
+document.getElementById("lb").addEventListener("click", e=>{
+  const lb = document.getElementById("lb");
+  const go = e.target.closest("[data-lbgo]"); if(go){ openLb(lbIdx + +go.dataset.lbgo); return; }
+  if(e.target.closest("[data-lbclose]")){ lb.hidden = true; return; }
+  if(e.target.id === "lbimg") lb.classList.toggle("zoom");
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.getElementById("lb").hidden = true; });
 </script>
 </body>
 </html>
