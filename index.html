@@ -118,6 +118,7 @@ main{padding:18px var(--pad) 26px;max-width:640px;margin:0 auto}
   opacity:0;transform:rotate(-16deg) scale(1.5);transition:opacity .18s ease,transform .28s cubic-bezier(.2,1.4,.4,1)}
 .seal::before{content:"";position:absolute;inset:4px;border:1px solid var(--verm);border-radius:50%;opacity:.55}
 .get[aria-pressed="true"]{background:#FBF6F6}
+.oysec{margin:4px 0 6px}
 .oygal{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
 .oygal button{border:0;padding:0;background:var(--paper);border-radius:12px;overflow:hidden;cursor:pointer;
   box-shadow:0 1px 2px rgba(22,36,58,.06);display:block}
@@ -129,7 +130,7 @@ main{padding:18px var(--pad) 26px;max-width:640px;margin:0 auto}
 #lb .lbbar button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
 #lbt{font-size:12px;flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 8px}
 #lb .lbscroll{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}
-#lb .lbscroll img{position:absolute;left:0;top:0;width:1206px;height:1508px;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+#lb .lbscroll img{will-change:transform,opacity;position:absolute;left:0;top:0;width:1206px;height:1508px;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
 .get[aria-pressed="true"] .nm{color:var(--ink-60)}
 .get[aria-pressed="true"] .seal{opacity:.92;transform:rotate(-9deg) scale(1)}
 
@@ -709,13 +710,16 @@ function initMap(){
 }
 const OY_AWARDS = ["總覽","護膚①：化妝水／精華／面霜／面膜","護膚②：棉片／防曬／潔面","彩妝①：眼妝／眼影／底妝／氣墊","彩妝②：腮紅／唇妝／唇部護理","生活②：護手／洗髮／護髮／造型","健康：健康食品／瘦身／食品／貼布","每日護理①：口腔／女性／男士"];
 let lbIdx = 0;
+window.lbStep = d=>openLb(lbIdx + d);
 window.lbGo = d=>openLb(lbIdx + d);
+let lbPre = null;
 function openLb(k){
+  if(!lbPre) lbPre = OY_AWARDS.map((_,n)=>{ const im = new Image(); im.src = `oy/awards-${n+1}.jpg`; return im; });
   lbIdx = (k+OY_AWARDS.length)%OY_AWARDS.length;
   const lb = $("#lb");
   $("#lbimg").src = `oy/awards-${lbIdx+1}.jpg`; $("#lbimg").alt = "Olive Young Awards 2026："+OY_AWARDS[lbIdx];
   $("#lbt").textContent = `${lbIdx+1} / ${OY_AWARDS.length}　${OY_AWARDS[lbIdx]}`;
-  lb.hidden = false; requestAnimationFrame(()=>lbZoom.reset());
+  lb.hidden = false; if(!window.lbSliding) requestAnimationFrame(()=>lbZoom.reset());
 }
 function countDone(){ return COLLECT.flatMap(g=>g.items).filter(i=>store.get("sl:"+i.id)==="1").length; }
 function renderCollect(){
@@ -727,6 +731,11 @@ function renderCollect(){
       <div class="lbl">Olive Young 購物清單進度</div>
       <div class="bar"><i style="width:${Math.round(done/total*100)}%"></i></div>
     </div>
+    <div class="oysec">
+    <div class="grouphead">Olive Young Awards 2026 得獎名單 <small>${OY_AWARDS.length} 張</small></div>
+    <p class="hint" style="margin:-4px 0 10px">2026.11.29 官方公布，各類別第 1～3 名＋MD's Pick。點圖片看大圖，左右滑換張、雙指放大。圖片整理：韓迷代購 buykgoodshk。</p>
+    <div class="oygal">${OY_AWARDS.map((t,k)=>`<button type="button" data-lb="${k}"><img src="oy/awards-${k+1}.jpg" alt="Olive Young Awards 2026：${esc(t)}" loading="lazy" onerror="this.closest('.oysec').hidden=true"><span>${esc(t)}</span></button>`).join("")}</div>
+    </div>
     ${COLLECT.map(g=>`
       <div class="grouphead">${esc(g.group)} <small>${g.items.length} 項</small></div>
       ${g.note?`<p class="hint" style="margin:-4px 0 10px">${esc(g.note)}</p>`:""}
@@ -736,12 +745,7 @@ function renderCollect(){
           <div class="nm">${esc(i.nm)}</div>${i.sub?`<div class="sub">${esc(i.sub)}</div>`:""}
           <div class="where">${esc(i.where)}</div>
           <span class="seal" aria-hidden="true">讚</span></div>`;
-      }).join("")}`).join("")}
-    <div class="oysec">
-    <div class="grouphead">Olive Young Awards 2026 得獎名單 <small>${OY_AWARDS.length} 張</small></div>
-    <p class="hint" style="margin:-4px 0 10px">2026.11.29 官方公布，各類別第 1～3 名＋MD's Pick。點圖片看大圖，大圖再點一下可以放大。圖片整理：韓迷代購 buykgoodshk。</p>
-    <div class="oygal">${OY_AWARDS.map((t,k)=>`<button type="button" data-lb="${k}"><img src="oy/awards-${k+1}.jpg" alt="Olive Young Awards 2026：${esc(t)}" loading="lazy" onerror="this.closest('.oysec').hidden=true"><span>${esc(t)}</span></button>`).join("")}</div>
-    </div>`;
+      }).join("")}`).join("")}`;
 }
 function renderInfo(){
   $("#view-info").innerHTML = `
@@ -879,7 +883,30 @@ const lbZoom = (()=>{
   function reset(){
     if(!wrap.clientWidth) return;
     base = Math.min(wrap.clientWidth/IW, wrap.clientHeight/IH);
-    sc = base; tx = 0; ty = 0; clamp(); apply();
+    sc = base; tx = 0; ty = 0; clamp(); img.style.opacity = "1"; apply();
+  }
+  const center = ()=> (wrap.clientWidth - IW*sc)/2;
+  let busy = false;
+  function slide(d){
+    if(busy) return; busy = true;
+    const W = wrap.clientWidth;
+    if(sc > base*1.02){ sc = base; ty = 0; clamp(); }
+    img.style.transition = "transform .2s cubic-bezier(.4,0,1,1), opacity .2s";
+    tx = center() - d*W; img.style.opacity = "0"; apply();
+    setTimeout(()=>{
+      window.lbSliding = true; lbStep(d); window.lbSliding = false;
+      img.style.transition = "none";
+      base = Math.min(wrap.clientWidth/IW, wrap.clientHeight/IH); sc = base; ty = 0; clamp();
+      tx = center() + d*W*0.6; apply();
+      const go = ()=>{
+        void img.offsetWidth;
+        img.style.transition = "transform .28s cubic-bezier(0,0,.2,1), opacity .28s";
+        tx = center(); img.style.opacity = "1"; apply();
+        setTimeout(()=>{ img.style.transition = ""; busy = false; }, 300);
+      };
+      const dec = img.decode ? img.decode().catch(()=>{}) : Promise.resolve();
+      dec.then(()=>requestAnimationFrame(go));
+    }, 200);
   }
   function zoom(f, cx, cy){
     const ns = Math.min(base*6, Math.max(base, sc*f)), r = ns/sc;
@@ -909,7 +936,8 @@ const lbZoom = (()=>{
   wrap.addEventListener("touchmove", e=>{
     e.preventDefault();
     if(e.touches.length === 1 && sw && !sw.multi && atBase()){
-      tx = sw.tx + (e.touches[0].clientX - sw.x); apply();
+      const dx = e.touches[0].clientX - sw.x;
+      tx = sw.tx + dx; img.style.opacity = String(Math.max(.35, 1 - Math.abs(dx)/wrap.clientWidth*.9)); apply();
     }else if(e.touches.length === 1 && last){
       tx += e.touches[0].clientX-last.x; ty += e.touches[0].clientY-last.y;
       last = {x:e.touches[0].clientX, y:e.touches[0].clientY}; clamp(); apply();
@@ -919,11 +947,11 @@ const lbZoom = (()=>{
   }, {passive:false});
   wrap.addEventListener("touchend", e=>{
     if(e.touches.length === 1){ last = {x:e.touches[0].clientX, y:e.touches[0].clientY}; d0 = 0; return; }
-    if(e.touches.length === 0 && sw && !sw.multi && atBase()){
+    if(e.touches.length === 0 && sw && !sw.multi && atBase() && !busy){
       const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
       if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){ tapAt = 0; sw = null; lbGo(dx < 0 ? 1 : -1); return; }
-      img.style.transition = "transform .2s ease"; clamp(); apply();
-      setTimeout(()=>{ img.style.transition = ""; }, 220);
+      img.style.transition = "transform .22s cubic-bezier(0,0,.2,1), opacity .22s"; clamp(); img.style.opacity = "1"; apply();
+      setTimeout(()=>{ img.style.transition = ""; }, 240);
     }
     sw = null;
   });
@@ -934,8 +962,10 @@ const lbZoom = (()=>{
   wrap.addEventListener("dblclick", e=>{ const r = rect(); if(sc > base*1.05) reset(); else zoom(2.5, e.clientX-r.left, e.clientY-r.top); });
   wrap.addEventListener("wheel", e=>{ e.preventDefault(); const r = rect(); zoom(e.deltaY < 0 ? 1.12 : 1/1.12, e.clientX-r.left, e.clientY-r.top); }, {passive:false});
   window.addEventListener("resize", ()=>{ if(!document.getElementById("lb").hidden) reset(); });
-  return {reset};
+  return {reset, slide};
 })();
+window.lbGo = d=>lbZoom.slide(d);
+document.addEventListener("keydown", e=>{ if(document.getElementById("lb").hidden) return; if(e.key==="ArrowRight") lbGo(1); if(e.key==="ArrowLeft") lbGo(-1); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") document.getElementById("lb").hidden = true; });
 </script>
 </body>
